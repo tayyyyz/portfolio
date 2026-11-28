@@ -4,31 +4,37 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
 
+import img1 from './pictures/1.jpg';
+import img2 from './pictures/2.jpg';
+import img3 from './pictures/3.jpg';
+import img4 from './pictures/4.jpg';
+import img5 from './pictures/5.jpg';
+
 gsap.registerPlugin(ScrollTrigger);
 
 const AMAZON_SLIDES = [
   {
-    src: 'pictures/1.jpg',
+    src: img1,
     title: 'MenuForm — Menú Principal & Código C++',
     desc: 'Pantalla de inicio con botones para Primer Nivel, Segundo Nivel, Instrucciones y Créditos junto a las cabeceras C++ en Visual Studio.',
   },
   {
-    src: 'pictures/2.jpg',
+    src: img2,
     title: 'Nivel 1 — Río Amazonas & Recolección de Monedas',
     desc: 'Exploración del mapa fluvial amazónico con HUD en tiempo real (Monedas y Vidas), aliados y enemigos patrullando el terreno.',
   },
   {
-    src: 'pictures/3.jpg',
+    src: img3,
     title: 'ExerciseForm — Desafío Matemático Dinámico',
     desc: 'Al tocar una moneda se despliega ExerciseForm con una operación matemática que el jugador debe resolver y verificar.',
   },
   {
-    src: 'pictures/4.jpg',
+    src: img4,
     title: 'MyForm2 — Segundo Nivel (Ciudad Subterránea)',
     desc: 'Segundo nivel ambientado en una ciudad subterránea nocturna con mayor densidad de enemigos y nuevas monedas por desbloquear.',
   },
   {
-    src: 'pictures/5.jpg',
+    src: img5,
     title: 'CreditosForm — Equipo Golden Goats',
     desc: 'Pantalla de créditos finales con arte pixelado de cascada amazónica y los integrantes del equipo de desarrollo.',
   },
