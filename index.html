@@ -1,16 +1,21 @@
+
 <!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AlejandroDev — Full Stack Software Engineer Portfolio</title>
+    <title>AlejandroDev</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <script>
       tailwind.config = {
         theme: {
@@ -23,6 +28,7 @@
         },
       };
     </script>
+
     <style>
       :root {
         --bg: #050505;
@@ -141,6 +147,7 @@
           transform: translateY(-2px);
         }
       }
+
       .soon-dot-1 { animation: pulseDot 1.4s infinite ease-in-out 0s; }
       .soon-dot-2 { animation: pulseDot 1.4s infinite ease-in-out 0.2s; }
       .soon-dot-3 { animation: pulseDot 1.4s infinite ease-in-out 0.4s; }
@@ -149,10 +156,12 @@
         0% { transform: translateX(-120%); }
         100% { transform: translateX(220%); }
       }
+
       .soon-shimmer {
         position: relative;
         overflow: hidden;
       }
+
       .soon-shimmer::after {
         content: "";
         position: absolute;
@@ -165,13 +174,16 @@
       ::-webkit-scrollbar {
         width: 6px;
       }
+
       ::-webkit-scrollbar-track {
         background: #050505;
       }
+
       ::-webkit-scrollbar-thumb {
         background: #27272A;
         border-radius: 3px;
       }
+
       ::-webkit-scrollbar-thumb:hover {
         background: #F59E0B;
       }
@@ -180,10 +192,12 @@
         body * {
           visibility: hidden;
         }
+
         #cv-printable,
         #cv-printable * {
           visibility: visible;
         }
+
         #cv-printable {
           position: fixed;
           inset: 0;
@@ -192,12 +206,14 @@
           padding: 24px !important;
           box-shadow: none !important;
         }
+
         .no-print {
           display: none !important;
         }
       }
     </style>
   </head>
+
   <body class="bg-[#050505] text-[#F4F4F5] antialiased selection:bg-amber-500/30 selection:text-amber-200">
     <div id="root"></div>
     <script type="module" src="/App.jsx"></script>
