@@ -8,27 +8,27 @@ gsap.registerPlugin(ScrollTrigger);
 
 const AMAZON_SLIDES = [
   {
-    src: './pictures/1.jpg',
+    src: 'pictures/1.jpg',
     title: 'MenuForm — Menú Principal & Código C++',
     desc: 'Pantalla de inicio con botones para Primer Nivel, Segundo Nivel, Instrucciones y Créditos junto a las cabeceras C++ en Visual Studio.',
   },
   {
-    src: './pictures/2.jpg',
+    src: 'pictures/2.jpg',
     title: 'Nivel 1 — Río Amazonas & Recolección de Monedas',
     desc: 'Exploración del mapa fluvial amazónico con HUD en tiempo real (Monedas y Vidas), aliados y enemigos patrullando el terreno.',
   },
   {
-    src: './pictures/3.jpg',
+    src: 'pictures/3.jpg',
     title: 'ExerciseForm — Desafío Matemático Dinámico',
     desc: 'Al tocar una moneda se despliega ExerciseForm con una operación matemática que el jugador debe resolver y verificar.',
   },
   {
-    src: './pictures/4.jpg',
+    src: 'pictures/4.jpg',
     title: 'MyForm2 — Segundo Nivel (Ciudad Subterránea)',
     desc: 'Segundo nivel ambientado en una ciudad subterránea nocturna con mayor densidad de enemigos y nuevas monedas por desbloquear.',
   },
   {
-    src: './pictures/5.jpg',
+    src: 'pictures/5.jpg',
     title: 'CreditosForm — Equipo Golden Goats',
     desc: 'Pantalla de créditos finales con arte pixelado de cascada amazónica y los integrantes del equipo de desarrollo.',
   },
@@ -65,6 +65,7 @@ function App() {
   // 1. GSAP Bi-Directional Scroll Choreography, Spotlight, 3D Tilt & Magnetic Buttons
   useEffect(() => {
     const ctx = gsap.context(() => {
+
       gsap.from('.hero-line', {
         yPercent: 110,
         opacity: 0,
@@ -745,9 +746,18 @@ function App() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
           <a
             href="#home"
-            className="text-xl md:text-2xl font-medium tracking-tight text-white hover:text-amber-400 transition-colors"
+            className="brand-logo-anim group inline-flex items-center gap-0.5 text-lg sm:text-2xl font-medium tracking-tight text-white transition-all"
           >
-            Alejandro<span className="font-bold text-amber-gradient">Dev</span>
+            <span className="font-mono text-amber-400/75 group-hover:text-amber-300 group-hover:-translate-x-1 transition-all duration-300 text-base sm:text-xl">
+              &lt;
+            </span>
+            <span className="group-hover:tracking-normal transition-all duration-300">Alejandro</span>
+            <span className="font-extrabold brand-dev-animated group-hover:drop-shadow-[0_0_14px_rgba(245,158,11,0.75)] transition-all duration-300">
+              Dev
+            </span>
+            <span className="font-mono text-amber-400/75 group-hover:text-amber-300 group-hover:translate-x-1 transition-all duration-300 text-base sm:text-xl">
+              /&gt;
+            </span>
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-xs font-mono tracking-[0.16em] text-zinc-400">
@@ -1368,7 +1378,7 @@ function App() {
 
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="font-semibold text-zinc-200">Animal Caretaker — KP Verein Rescue Center</p>
+                        <p className="font-semibold text-zinc-200">Animal Caretaker — Asociación KP</p>
                         <p className="text-xs text-zinc-400">Animal care, rehabilitation, and adoption support.</p>
                       </div>
                       <span className="font-mono text-xs text-zinc-500 shrink-0">2023</span>
@@ -1839,34 +1849,40 @@ function App() {
         </div>
       )}
 
-      {/* CV MODAL */}
+      {/* CV MODAL (Mobile-Friendly Sticky Close Bar & Tap-Outside) */}
       {cvOpen && (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setCvOpen(false);
+          }}
+          className="fixed inset-0 z-[95] flex items-start sm:items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
+        >
           <div
             id="cv-printable"
-            className="relative w-full max-w-3xl bg-[#0D0D0F] border border-white/15 rounded-2xl p-6 sm:p-10 text-zinc-200 shadow-2xl my-8"
+            className="relative w-full max-w-3xl bg-[#0D0D0F] border border-white/15 rounded-2xl text-zinc-200 shadow-2xl my-2 sm:my-8 overflow-hidden"
           >
-            <div className="no-print flex items-center justify-between pb-5 mb-6 border-b border-white/10">
-              <span className="font-mono text-xs text-amber-400 uppercase tracking-widest">
+            <div className="no-print sticky top-0 z-20 flex items-center justify-between px-5 sm:px-8 py-4 bg-[#0D0D0F]/95 backdrop-blur-md border-b border-white/10">
+              <span className="font-mono text-[11px] sm:text-xs text-amber-400 uppercase tracking-widest truncate pr-2">
                 Curriculum Vitae — Alejandro Tay
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={() => window.print()}
-                  className="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition-colors"
+                  className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs transition-colors"
                 >
-                  Print / Save PDF
+                  Print / PDF
                 </button>
                 <button
                   onClick={() => setCvOpen(false)}
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono"
+                  aria-label="Close CV"
+                  className="w-9 h-9 rounded-lg bg-white/15 hover:bg-amber-500 hover:text-zinc-950 text-white font-mono text-sm font-bold flex items-center justify-center transition-colors"
                 >
-                  ESC ✕
+                  ✕
                 </button>
               </div>
             </div>
 
-            <div className="space-y-6 text-sm">
+            <div className="p-5 sm:p-10 space-y-6 text-sm">
               <div className="border-b border-white/10 pb-4">
                 <h2 className="text-2xl font-extrabold text-white">Alejandro Gabriel Tay Márquez</h2>
                 <p className="text-xs font-mono text-zinc-400 mt-1">
@@ -1962,6 +1978,15 @@ function App() {
                   </li>
                 </ul>
               </div>
+
+              <div className="no-print pt-2 sm:hidden">
+                <button
+                  onClick={() => setCvOpen(false)}
+                  className="w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider"
+                >
+                  Cerrar CV ✕
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1969,7 +1994,12 @@ function App() {
 
       {/* GISMA CERTIFICATE MODAL */}
       {certOpen && (
-        <div className="fixed inset-0 z-[85] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setCertOpen(false);
+          }}
+          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 overflow-y-auto"
+        >
           <div className="relative w-full max-w-xl bg-white text-zinc-900 rounded-xl p-8 sm:p-10 shadow-2xl border-4 border-[#C4D600]">
             <button
               onClick={() => setCertOpen(false)}
