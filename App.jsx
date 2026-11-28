@@ -15,28 +15,28 @@ gsap.registerPlugin(ScrollTrigger);
 const AMAZON_SLIDES = [
   {
     src: img1,
-    title: 'MenuForm — Menú Principal & Código C++',
-    desc: 'Pantalla de inicio con botones para Primer Nivel, Segundo Nivel, Instrucciones y Créditos junto a las cabeceras C++ en Visual Studio.',
+    title: 'MenuForm — Main Menu & C++ Code',
+    desc: 'Home screen with buttons for the first level, the second level, ‘Instructions’ and ‘Credits’, alongside the C++ header files in Visual Studio.',
   },
   {
     src: img2,
-    title: 'Nivel 1 — Río Amazonas & Recolección de Monedas',
-    desc: 'Exploración del mapa fluvial amazónico con HUD en tiempo real (Monedas y Vidas), aliados y enemigos patrullando el terreno.',
+    title: 'Level 1 — Amazon River & Coin Collection',
+    desc: 'Exploration of the Amazonian river map with real-time HUD (Coins and Lives), allies and enemies patrolling the terrain.',
   },
   {
     src: img3,
-    title: 'ExerciseForm — Desafío Matemático Dinámico',
-    desc: 'Al tocar una moneda se despliega ExerciseForm con una operación matemática que el jugador debe resolver y verificar.',
+    title: 'ExerciseForm — Dynamic Math Challenge',
+    desc: 'Upon touching a coin, ExerciseForm appears with a mathematical operation that the player must solve and verify.',
   },
   {
     src: img4,
-    title: 'MyForm2 — Segundo Nivel (Ciudad Subterránea)',
-    desc: 'Segundo nivel ambientado en una ciudad subterránea nocturna con mayor densidad de enemigos y nuevas monedas por desbloquear.',
+    title: 'MyForm2 — Second Level (Underground City)',
+    desc: 'Second level set in a nocturnal underground city with increased enemy density and new coins to unlock.',
   },
   {
     src: img5,
     title: 'CreditosForm — Equipo Golden Goats',
-    desc: 'Pantalla de créditos finales con arte pixelado de cascada amazónica y los integrantes del equipo de desarrollo.',
+    desc: 'Final credits screen with pixel art of the Amazonian waterfall and the members of the development team.',
   },
 ];
 
